@@ -1,11 +1,17 @@
+import { BTC_RESEARCH_SNAPSHOT } from "./marketSnapshot.ts";
+
 export interface BtcCallThesis {
   direction: "bearish" | "bullish";
-  breakPrice: number;
+  startPrice: number;
   closeTarget: number;
+  closeTargetLabel: string;
+  pathLevel: number;
   catalystTimeUtc: string;
   catalystEvent: string;
   catalystOutcome: string;
-  mechanism: string;
+  expectationGap: string;
+  macroTransmission: string;
+  positioningFuel: string;
   invalidation: {
     price: number;
     venue: string;
@@ -15,17 +21,21 @@ export interface BtcCallThesis {
 }
 
 export const BTC_TOMORROW_THESIS: BtcCallThesis = {
-  direction: "bearish",
-  breakPrice: 46020,
-  closeTarget: 43650,
-  catalystTimeUtc: "19:00 UTC",
-  catalystEvent: "FOMC dot plot",
-  catalystOutcome: "printing an end-2027 median above 4.6%, one hike more than priced",
-  mechanism: "lifting the two-year Treasury yield and forcing Binance's 61%-long top traders to unwind",
+  direction: "bullish",
+  startPrice: BTC_RESEARCH_SNAPSHOT.spotReference,
+  closeTarget: BTC_RESEARCH_SNAPSHOT.closeTarget,
+  closeTargetLabel: BTC_RESEARCH_SNAPSHOT.closeTargetLabel,
+  pathLevel: BTC_RESEARCH_SNAPSHOT.breakoutLevel,
+  catalystTimeUtc: BTC_RESEARCH_SNAPSHOT.event.timeUtc,
+  catalystEvent: BTC_RESEARCH_SNAPSHOT.event.name,
+  catalystOutcome: `prints a ${BTC_RESEARCH_SNAPSHOT.event.medianDotPercent} 2027 median`,
+  expectationGap: "one 2027 hike, not the two priced",
+  macroTransmission: "cutting real yields",
+  positioningFuel: `Monday's $${BTC_RESEARCH_SNAPSHOT.etfInflowUsdMillions}M ETF inflow and negative perp funding`,
   invalidation: {
-    price: 48820,
-    venue: "Binance BTC/USDT",
+    price: BTC_RESEARCH_SNAPSHOT.invalidationLevel,
+    venue: "Binance",
     candle: "one-hour",
-    side: "above",
+    side: "below",
   },
 };

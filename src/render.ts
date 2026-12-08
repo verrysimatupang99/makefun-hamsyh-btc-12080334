@@ -4,9 +4,7 @@ const priceFormat = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 })
 const usd = (price: number): string => `$${priceFormat.format(price)}`;
 
 export function renderBtcCall(thesis: BtcCallThesis): string {
-  const bearish = thesis.direction === "bearish";
-  const breakVerb = bearish ? "breaking" : "clearing";
-  const breakNoun = bearish ? "support" : "resistance";
+  const trigger = thesis.direction === "bullish" ? "a short squeeze" : "a long unwind";
   const invalid = thesis.invalidation;
-  return `BTC tomorrow: ${thesis.direction}, ${breakVerb} ${usd(thesis.breakPrice)} ${breakNoun} and closing the UTC day at ${usd(thesis.closeTarget)}. The key catalyst is the ${thesis.catalystTimeUtc} ${thesis.catalystEvent} ${thesis.catalystOutcome}, ${thesis.mechanism}; the call is dead on any ${invalid.candle} ${invalid.venue} spot close ${invalid.side} ${usd(invalid.price)}.`;
+  return `Tomorrow, 9 Dec, BTC climbs from ${usd(thesis.startPrice)} to a ${usd(thesis.closeTarget)} close at ${thesis.closeTargetLabel}: the ${thesis.catalystTimeUtc} ${thesis.catalystEvent} ${thesis.catalystOutcome} (${thesis.expectationGap}), ${thesis.macroTransmission}; ${thesis.positioningFuel} turn a break of ${usd(thesis.pathLevel)} into ${trigger}. Invalidation: any ${invalid.candle} ${invalid.venue} close ${invalid.side} ${usd(invalid.price)}.`;
 }
